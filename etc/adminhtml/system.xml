@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="furman" translate="label" sortOrder="450">
+            <label>Furman</label>
+        </tab>
+        <section id="furman_documents" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Documents</label>
+            <tab>furman</tab>
+            <resource>Furman_ProductDocuments::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title</label>
+                </field>
+                <field id="show_file_size" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show file size</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="show_other_languages" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show other languages</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Show a document in another language, clearly marked, when none exists in the store language.</comment>
+                </field>
+                <field id="fallback_languages" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Fallback languages</label>
+                    <comment>Comma separated ISO codes in order of preference.</comment>
+                </field>
+                <field id="max_size_mb" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Max file size (MB)</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="types" translate="label comment" type="textarea" sortOrder="70" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Document types</label>
+                    <comment>One per line as code|Label. Codes: up to 16 characters a-z, 0-9, _ and -. Leave empty for the built-in types.</comment>
+                </field>
+                <field id="languages" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Document languages</label>
+                    <comment>Comma separated two-letter codes. Leave empty to use the languages of the store views.</comment>
+                </field>
+                <field id="legacy_urls" translate="label comment" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Old Mageplaza download links</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Answer links starting with mpattachments for imported documents.</comment>
+                </field>
+            </group>
+            <group id="report" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Report</label>
+                <field id="languages" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Languages</label>
+                    <comment>Comma separated two-letter codes. Leave empty to use the languages of the store views.</comment>
+                </field>
+                <field id="required_type" translate="label" type="select" sortOrder="5" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Required document type</label>
+                    <source_model>Furman\ProductDocuments\Model\Config\Source\DocumentType</source_model>
+                </field>
+                <field id="months" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Months</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="ignored_skus" translate="label comment" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Ignored SKUs</label>
+                    <comment>One SKU per line or comma separated.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

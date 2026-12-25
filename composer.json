@@ -1,0 +1,29 @@
+{
+    "name": "furman/module-product-documents",
+    "description": "Product documents (safety data sheets, labels, instructions) for Magento 2.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-intl": "*",
+        "ext-mbstring": "*",
+        "magento/framework": "*",
+        "magento/module-catalog": "*",
+        "magento/module-config": "*",
+        "magento/module-configurable-product": "*",
+        "magento/module-customer": "*",
+        "magento/module-store": "*",
+        "magento/module-sales": "*",
+        "magento/module-backend": "*",
+        "magento/module-ui": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Furman\\ProductDocuments\\": ""
+        }
+    }
+}

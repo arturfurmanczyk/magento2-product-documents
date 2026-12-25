@@ -1,0 +1,63 @@
+{
+    "furman_document": {
+        "column": {
+            "document_id": true,
+            "title": true,
+            "type": true,
+            "language": true,
+            "version": true,
+            "issue_date": true,
+            "file_path": true,
+            "file_name": true,
+            "file_size": true,
+            "sha256": true,
+            "is_active": true,
+            "sort_order": true,
+            "legacy_id": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FURMAN_DOCUMENT_LEGACY_ID": true
+        }
+    },
+    "furman_document_store": {
+        "column": {
+            "document_id": true,
+            "store_id": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FURMAN_DOC_STORE_DOC_FK": true,
+            "FURMAN_DOC_STORE_STORE_FK": true
+        }
+    },
+    "furman_document_product": {
+        "column": {
+            "document_id": true,
+            "product_id": true,
+            "position": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FURMAN_DOC_PROD_DOC_FK": true,
+            "FURMAN_DOC_PROD_PROD_FK": true
+        },
+        "index": {
+            "FURMAN_DOC_PRODUCT_PRODUCT_ID": true
+        }
+    },
+    "furman_document_download": {
+        "column": {
+            "document_id": true,
+            "store_id": true,
+            "day": true,
+            "downloads": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FURMAN_DOC_DL_DOC_FK": true
+        }
+    }
+}

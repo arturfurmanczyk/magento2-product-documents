@@ -1,0 +1,51 @@
+<?php
+/** @var \Furman\ProductDocuments\Block\Adminhtml\Report\Missing $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$rows = $block->getRows();
+?>
+<p>
+    <?= $escaper->escapeHtml(__(
+        'Products sold in the last %1 months without an active document of type "%3" in: %2',
+        $block->getMonths(),
+        implode(', ', $block->getLanguages()),
+        $block->getRequiredTypeLabel()
+    )) ?>
+</p>
+<p>
+    <a class="action-default scalable" href="<?= $escaper->escapeUrl($block->getExportUrl()) ?>">
+        <?= $escaper->escapeHtml(__('Export CSV')) ?>
+    </a>
+</p>
+<?php if (!$rows): ?>
+    <div class="message message-info info">
+        <div><?= $escaper->escapeHtml(__('No missing documents.')) ?></div>
+    </div>
+<?php else: ?>
+    <div class="admin__data-grid-wrap">
+        <table class="data-grid">
+            <thead>
+                <tr>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('SKU')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Name')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Qty sold')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Present')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Missing')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Other documents')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($rows as $row): ?>
+                    <tr class="data-row">
+                        <td><?= $escaper->escapeHtml($row['sku']) ?></td>
+                        <td><?= $escaper->escapeHtml((string)$row['name']) ?></td>
+                        <td><?= $escaper->escapeHtml((string)(float)$row['qty']) ?></td>
+                        <td><?= $escaper->escapeHtml(implode(', ', $row['present'])) ?></td>
+                        <td><?= $escaper->escapeHtml(implode(', ', $row['missing'])) ?></td>
+                        <td><?= $escaper->escapeHtml($row['other_documents'] ? __('yes') : __('no')) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+<?php endif; ?>

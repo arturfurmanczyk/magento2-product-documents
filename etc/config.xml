@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <furman_documents>
+            <general>
+                <enabled>0</enabled>
+                <title>Documents</title>
+                <show_file_size>1</show_file_size>
+                <show_other_languages>1</show_other_languages>
+                <fallback_languages>en</fallback_languages>
+                <max_size_mb>25</max_size_mb>
+                <types></types>
+                <languages></languages>
+                <legacy_urls>0</legacy_urls>
+            </general>
+            <report>
+                <required_type>sds</required_type>
+                <languages></languages>
+                <months>12</months>
+                <ignored_skus></ignored_skus>
+            </report>
+        </furman_documents>
+    </default>
+</config>

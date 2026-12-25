@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Furman_ProductDocuments::documents" title="Product Documents" translate="title"
+             module="Furman_ProductDocuments" parent="Magento_Catalog::inventory" sortOrder="80"
+             resource="Furman_ProductDocuments::documents"/>
+        <add id="Furman_ProductDocuments::manage" title="Documents" translate="title"
+             module="Furman_ProductDocuments" parent="Furman_ProductDocuments::documents" sortOrder="10"
+             action="furman_documents/document/index" resource="Furman_ProductDocuments::manage"/>
+        <add id="Furman_ProductDocuments::report" title="Missing documents" translate="title"
+             module="Furman_ProductDocuments" parent="Furman_ProductDocuments::documents" sortOrder="20"
+             action="furman_documents/report/index" resource="Furman_ProductDocuments::report"/>
+    </menu>
+</config>

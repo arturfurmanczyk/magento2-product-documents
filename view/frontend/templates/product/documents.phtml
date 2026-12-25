@@ -1,0 +1,51 @@
+<?php
+/** @var \Furman\ProductDocuments\Block\Product\Documents $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+
+$showFileSize = $block->showFileSize();
+
+/* Inline, so the module needs no static content rebuild and works in any theme.
+   No heredoc: the Magento template minifier breaks it. */
+$style = '.furman-documents{list-style:none;margin:0;padding:0}'
+    . '.furman-documents__item{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;margin:0;'
+    . 'padding:8px 0;border-bottom:1px solid #e5e5e5}'
+    . '.furman-documents__item:last-child{border-bottom:0}'
+    . '.furman-documents__link{display:inline-flex;align-items:center;min-height:44px;max-width:100%;'
+    . 'font-weight:600;overflow-wrap:anywhere}'
+    . '.furman-documents__link:focus-visible{outline:2px solid currentColor;outline-offset:2px}'
+    . '.furman-documents__meta{font-size:1.2rem;color:#666}'
+    . '.furman-documents__fallback{display:block}';
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('style', [], $style, false) ?>
+<ul class="furman-documents">
+    <?php foreach ($block->getDocuments() as $document): ?>
+        <?php
+        $metaId = 'furman-document-meta-' . (int)$document['document_id'];
+        $language = $block->getLanguageName((string)$document['language']);
+        $meta = [$block->getTypeLabel((string)$document['type']), $language];
+        if ((string)$document['version'] !== '') {
+            $meta[] = (string)__('Version %1', $document['version']);
+        }
+        if (!empty($document['issue_date'])) {
+            $meta[] = (string)__('Issued %1', $block->getIssueDate((string)$document['issue_date']));
+        }
+        if ($showFileSize) {
+            $meta[] = (string)__('PDF, %1', $block->getFileSizeLabel((int)$document['file_size']));
+        }
+        ?>
+        <li class="furman-documents__item">
+            <a class="furman-documents__link"
+               href="<?= $escaper->escapeUrl($block->getDownloadUrl($document)) ?>"
+               rel="nofollow"
+               download
+               aria-describedby="<?= $escaper->escapeHtmlAttr($metaId) ?>"><?= $escaper->escapeHtml($document['title']) ?></a>
+            <div class="furman-documents__meta" id="<?= $escaper->escapeHtmlAttr($metaId) ?>">
+                <?= $escaper->escapeHtml(implode(' · ', $meta)) ?>
+                <?php if ($document['is_fallback']): ?>
+                    <span class="furman-documents__fallback"><?= $escaper->escapeHtml(__('Available only in %1', $language)) ?></span>
+                <?php endif; ?>
+            </div>
+        </li>
+    <?php endforeach; ?>
+</ul>

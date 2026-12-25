@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="standard">
+        <route id="productdocuments" frontName="productdocuments">
+            <module name="Furman_ProductDocuments"/>
+        </route>
+        <!-- Old Mageplaza attachment URLs. -->
+        <route id="mpattachments" frontName="mpattachments">
+            <module name="Furman_ProductDocuments"/>
+        </route>
+    </router>
+</config>

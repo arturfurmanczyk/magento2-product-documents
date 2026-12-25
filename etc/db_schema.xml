@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="furman_document" resource="default" engine="innodb" comment="Product documents">
+        <column xsi:type="int" name="document_id" unsigned="true" nullable="false" identity="true" comment="Document ID"/>
+        <column xsi:type="varchar" name="title" length="255" nullable="false" comment="Title"/>
+        <column xsi:type="varchar" name="type" length="16" nullable="false" default="sds" comment="Type"/>
+        <column xsi:type="varchar" name="language" length="5" nullable="false" comment="Language"/>
+        <column xsi:type="varchar" name="version" length="32" nullable="true" comment="Version"/>
+        <column xsi:type="date" name="issue_date" nullable="true" comment="Issue date"/>
+        <column xsi:type="varchar" name="file_path" length="255" nullable="false" comment="File path"/>
+        <column xsi:type="varchar" name="file_name" length="255" nullable="false" comment="File name"/>
+        <column xsi:type="int" name="file_size" unsigned="true" nullable="false" default="0" comment="File size in bytes"/>
+        <column xsi:type="varchar" name="sha256" length="64" nullable="false" comment="SHA-256 of the file"/>
+        <column xsi:type="smallint" name="is_active" unsigned="true" nullable="false" default="1" comment="Is active"/>
+        <column xsi:type="int" name="sort_order" nullable="false" default="0" comment="Sort order"/>
+        <column xsi:type="int" name="legacy_id" unsigned="true" nullable="true" comment="Legacy ID"/>
+        <column xsi:type="timestamp" name="created_at" nullable="true" default="CURRENT_TIMESTAMP" comment="Created at"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="true" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="document_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="FURMAN_DOCUMENT_LEGACY_ID">
+            <column name="legacy_id"/>
+        </constraint>
+    </table>
+    <table name="furman_document_store" resource="default" engine="innodb" comment="Product document store views (0 = all)">
+        <column xsi:type="int" name="document_id" unsigned="true" nullable="false" comment="Document ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID (0 = all store views)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="document_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FURMAN_DOC_STORE_DOC_FK" table="furman_document_store" column="document_id" referenceTable="furman_document" referenceColumn="document_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="FURMAN_DOC_STORE_STORE_FK" table="furman_document_store" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+    <table name="furman_document_product" resource="default" engine="innodb" comment="Product document assignments">
+        <column xsi:type="int" name="document_id" unsigned="true" nullable="false" comment="Document ID"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Product ID"/>
+        <column xsi:type="int" name="position" nullable="false" default="0" comment="Position"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="document_id"/>
+            <column name="product_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FURMAN_DOC_PROD_DOC_FK" table="furman_document_product" column="document_id" referenceTable="furman_document" referenceColumn="document_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="FURMAN_DOC_PROD_PROD_FK" table="furman_document_product" column="product_id" referenceTable="catalog_product_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="FURMAN_DOC_PRODUCT_PRODUCT_ID" indexType="btree">
+            <column name="product_id"/>
+        </index>
+    </table>
+    <table name="furman_document_download" resource="default" engine="innodb" comment="Daily download counters (no personal data)">
+        <column xsi:type="int" name="document_id" unsigned="true" nullable="false" comment="Document ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="date" name="day" nullable="false" comment="Day"/>
+        <column xsi:type="int" name="downloads" unsigned="true" nullable="false" default="0" comment="Downloads"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="document_id"/>
+            <column name="store_id"/>
+            <column name="day"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FURMAN_DOC_DL_DOC_FK" table="furman_document_download" column="document_id" referenceTable="furman_document" referenceColumn="document_id" onDelete="CASCADE"/>
+    </table>
+</schema>
